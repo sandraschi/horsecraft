@@ -1,0 +1,10 @@
+assets/lipizzan.png 500000
+assets/horse-mark.svg 400
+assets/breeds/lipizzan.jpg 80000
+assets/breeds/haflinger.jpg 80000
+assets/breeds/noriker.jpg 80000
+assets/breeds/shagya.jpg 80000
+assets/breeds/friesian.jpg 80000
+assets/breeds/icelandic.jpg 80000
+assets/breeds/quarter.jpg 80000
+assets/breeds/exmoor.jpg 80000

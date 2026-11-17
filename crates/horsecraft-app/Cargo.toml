@@ -1,0 +1,21 @@
+[package]
+name = "horsecraft-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "horsecraft-app"
+path = "src/main.rs"
+
+[dependencies]
+horsecraft-core = { path = "../horsecraft-core" }
+eframe.workspace = true
+egui.workspace = true
+image.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
