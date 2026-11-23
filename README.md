@@ -12,7 +12,7 @@ cargo run --manifest-path D:\Dev\repos\horsecraft\Cargo.toml -p horsecraft-mcp -
 cargo run --manifest-path D:\Dev\repos\horsecraft\Cargo.toml -p horsecraft-app -- --smoke
 ```
 
-`horsecraft mcp` speaks MCP 2024-11-05 on stdin. JSON-RPC replies go to stdout. Logs go to stderr.
+`horsecraft mcp` speaks MCP 2026-07-28 on stdin. JSON-RPC replies go to stdout. Logs go to stderr.
 
 The window is `horsecraft-app`. `--smoke` exits without opening it.
 

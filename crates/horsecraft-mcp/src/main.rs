@@ -1,4 +1,4 @@
-//! HorseCraft CLI and MCP 2024-11-05 stdio server.
+//! HorseCraft CLI and MCP 2026-07-28 stdio server.
 //! Stdout is JSON. Diagnostics go to stderr.
 
 #![forbid(unsafe_code)]
@@ -102,7 +102,7 @@ fn run_mcp() {
                 "jsonrpc": "2.0",
                 "id": id,
                 "result": {
-                    "protocolVersion": "2024-11-05",
+                    "protocolVersion": "2026-07-28",
                     "capabilities": { "tools": {} },
                     "serverInfo": { "name": "horsecraft", "version": VERSION }
                 }
