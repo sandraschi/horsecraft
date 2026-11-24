@@ -12,6 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 horsecraft-core = { path = "../horsecraft-core" }
+craft-ai-ui = { path = "../../../aicraft/crates/craft-ai-ui" }
 eframe.workspace = true
 egui.workspace = true
 image.workspace = true

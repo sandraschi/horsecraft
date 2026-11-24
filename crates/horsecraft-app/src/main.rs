@@ -5,7 +5,7 @@
 mod chat;
 mod shell;
 
-use chat::LlmConfig;
+use craft_ai_ui::LlmSettingsPanel;
 use horsecraft_core::{breed, demo, dispatch, reminders, Command};
 use shell::Lang;
 use std::process::ExitCode;
@@ -30,6 +30,7 @@ struct HorseApp {
     dark: bool,
     show_side: bool,
     show_chat: bool,
+    show_llm_settings: bool,
     show_welcome: bool,
     photo_breed: String,
     help: Option<HelpWin>,
@@ -45,7 +46,7 @@ struct HorseApp {
     deworm: String,
     undo: Vec<Snap>,
     redo: Vec<Snap>,
-    llm: LlmConfig,
+    llm_settings: LlmSettingsPanel,
     chat_input: String,
     chat_log: Vec<String>,
     photo: Option<egui::TextureHandle>,
@@ -61,6 +62,7 @@ impl HorseApp {
             dark: true,
             show_side: true,
             show_chat: false,
+            show_llm_settings: false,
             show_welcome: !shell::welcome_seen("horsecraft"),
             photo_breed: String::new(),
             help: None,
@@ -76,7 +78,7 @@ impl HorseApp {
             deworm: String::new(),
             undo: Vec::new(),
             redo: Vec::new(),
-            llm: LlmConfig::default(),
+            llm_settings: LlmSettingsPanel::new("horsecraft"),
             chat_input: String::new(),
             chat_log: Vec::new(),
             photo: None,
@@ -253,7 +255,7 @@ impl HorseApp {
         }
         self.chat_log.push(format!("> {prompt}"));
         self.chat_input.clear();
-        match chat::ask(&self.llm, &prompt) {
+        match chat::ask(&prompt) {
             Ok(answer) => self.chat_log.push(answer),
             Err(err) => self.chat_log.push(err),
         }
@@ -286,6 +288,7 @@ impl HorseApp {
             },
             "side" => self.show_side = !self.show_side,
             "chat" => self.show_chat = !self.show_chat,
+            "llm_settings" => self.show_llm_settings = !self.show_llm_settings,
             "palette" => self.help = Some(HelpWin::Palette),
             "keys" => self.help = Some(HelpWin::Keys),
             "docs" => self.help = Some(HelpWin::Docs),
@@ -432,6 +435,10 @@ impl HorseApp {
                     self.act("chat");
                     ui.close();
                 }
+                if ui.button(self.tr("LLM Settings", "LLM-Einstellungen")).clicked() {
+                    self.act("llm_settings");
+                    ui.close();
+                }
             });
             ui.menu_button(self.tr("Help", "Hilfe"), |ui| {
                 if ui.button("Command Palette").clicked() {
@@ -564,15 +571,22 @@ impl HorseApp {
     }
 
     fn chat_panel(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Chat");
-        ui.label(self.tr(
-            "Local model. Empty model returns: no model selected.",
-            "Lokales Modell. Leeres Modell: no model selected.",
-        ));
-        ui.label(self.tr("Model", "Modell"));
-        ui.text_edit_singleline(&mut self.llm.model);
-        ui.label(self.tr("Host", "Rechner"));
-        ui.text_edit_singleline(&mut self.llm.host);
+        ui.horizontal(|ui| {
+            ui.heading("Chat");
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui
+                    .button(self.tr("LLM Settings...", "LLM-Einstellungen..."))
+                    .clicked()
+                {
+                    self.show_llm_settings = true;
+                }
+            });
+        });
+        ui.horizontal(|ui| {
+            ui.label(self.tr("Active LLM:", "Aktives LLM:"));
+            ui.monospace(chat::active_summary());
+        });
+        ui.add_space(4.0);
         ui.label(self.tr("Message", "Nachricht"));
         ui.text_edit_multiline(&mut self.chat_input);
         if ui.button(self.tr("Send", "Senden")).clicked() {
@@ -647,6 +661,7 @@ impl HorseApp {
             ("diary", "Diary line", "Tagebuchzeile"),
             ("reminders", "Reminders", "Erinnerungen"),
             ("chat", "Chat", "Chat"),
+            ("llm_settings", "LLM Settings", "LLM-Einstellungen"),
             ("dark", "Dark", "Dunkel"),
             ("light", "Light", "Hell"),
         ];
@@ -694,6 +709,20 @@ impl eframe::App for HorseApp {
             egui::ScrollArea::vertical().show(ui, |ui| self.center(ui));
         });
         self.help_windows(ui.ctx());
+        if self.show_llm_settings {
+            let mut open = self.show_llm_settings;
+            egui::Window::new(self.tr("LLM Settings", "LLM-Einstellungen"))
+                .open(&mut open)
+                .default_width(520.0)
+                .default_height(560.0)
+                .resizable(true)
+                .show(ui.ctx(), |ui| {
+                    egui::ScrollArea::vertical().show(ui, |ui| {
+                        self.llm_settings.show(ui);
+                    });
+                });
+            self.show_llm_settings = open;
+        }
         let welcome_title = self.tr("Welcome", "Willkommen").to_string();
         let welcome_body = self
             .tr(
