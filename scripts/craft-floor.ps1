@@ -32,9 +32,25 @@ foreach ($rel in @(
         'scripts\craft-common.ps1',
         'scripts\craft.config.psd1',
         'scripts\craft-floor.ps1',
-        'HELP.md'
+        'HELP.md',
+        'deny.toml',
+        'ATTRIBUTION.md',
+        'NOTICE',
+        'CLAUDE.md',
+        'xtask\Cargo.toml',
+        'xtask\src\main.rs'
     )) {
     if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot $rel))) { Add-Gap "missing $rel" }
+}
+
+$agentsPath = Join-Path $RepoRoot 'AGENTS.md'
+if (-not (Test-Path -LiteralPath $agentsPath)) {
+    Add-Gap 'missing AGENTS.md'
+} else {
+    $agentsText = [IO.File]::ReadAllText($agentsPath)
+    if ($agentsText -notmatch '<!-- craft-agents:start source=[0-9a-f]{40} sha256=[0-9a-f]{64} -->') {
+        Add-Gap 'AGENTS.md missing RFC-0072 craft-agents:start header block'
+    }
 }
 
 $crates = Join-Path $RepoRoot 'crates'

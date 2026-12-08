@@ -4,6 +4,7 @@ members = [
     "crates/horsecraft-core",
     "crates/horsecraft-mcp",
     "crates/horsecraft-app",
+    "xtask",
 ]
 
 [workspace.package]
