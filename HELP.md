@@ -50,6 +50,7 @@ The hay number is a maintenance demo, not a feeding plan. Do not schedule wormer
 - Ctrl+J opens the chat dock; type the name of a model your local Ollama has.
 - Weigh with a weight tape and enter that figure; a guessed weight makes the hay figure wrong.
 - `horsecraft-mcp hay <kg>` answers the hay question without opening the window.
+- `horsecraft-mcp breeds` lists the breed ids; `breed <id>` shows one breed's note.
 
 ## Other Crafts
 
